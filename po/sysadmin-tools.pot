@@ -1,0 +1,60 @@
+# Messages of sysadmin-tools.
+# Copyright (C) 2026 Iván Vicente Escrivá Aparisi
+# This file is distributed under the same license as the sysadmin-tools package.
+# Iván Vicente Escrivá Aparisi, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: sysadmin-tools\n"
+"Report-Msgid-Bugs-To: https://github.com/iescriva/sysadmin-tools/issues\n"
+"POT-Creation-Date: 2026-12-23 00:21+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: bin/gentoo/boot_new.sh:15
+#, sh-format
+msgid "Cannot read kernel version from '${krndir}'."
+msgstr ""
+
+#: bin/gentoo/boot_new.sh:27
+msgid "cp reflink failed. Doing a full copy."
+msgstr ""
+
+#: bin/gentoo/boot_update.sh:27
+#, sh-format
+msgid "New active kernel: $kfile"
+msgstr ""
+
+#: bin/gentoo/config.save.sh:19
+msgid "already saved, skipping."
+msgstr ""
+
+#: bin/gentoo/config.save.sh:22
+msgid "changed, moving old copy to history."
+msgstr ""
+
+#: bin/gentoo/config.save.sh:25
+#, sh-format
+msgid "saved in '${DIR_CFG}'."
+msgstr ""
+
+#: bin/gentoo/gen-initrd.sh:16
+#, sh-format
+msgid "Generating initrd for version: $version"
+msgstr ""
+
+#: bin/gentoo/kernel_make.sh:23
+#, sh-format
+msgid "Using ${CORES_USED} of ${CORES_TOTAL} available cores."
+msgstr ""
+
+#: bin/gentoo/kernel_make.sh:34
+#, sh-format
+msgid "Finished with exit code: ${EXIT_CODE}"
+msgstr ""

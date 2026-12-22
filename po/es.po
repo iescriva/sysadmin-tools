@@ -1,0 +1,60 @@
+# Spanish translation for sysadmin-tools.
+# Copyright (C) 2026 Iván Vicente Escrivá Aparisi
+# This file is distributed under the same license as the sysadmin-tools package.
+# Iván Vicente Escrivá Aparisi, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sysadmin-tools\n"
+"Report-Msgid-Bugs-To: https://github.com/iescriva/sysadmin-tools/issues\n"
+"POT-Creation-Date: 2026-12-23 00:21+0100\n"
+"PO-Revision-Date: 2026-12-23 00:21+0100\n"
+"Last-Translator: Iván Vicente Escrivá Aparisi\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: bin/gentoo/boot_new.sh:15
+#, sh-format
+msgid "Cannot read kernel version from '${krndir}'."
+msgstr "No se puede leer la versión del kernel de '${krndir}'."
+
+#: bin/gentoo/boot_new.sh:27
+msgid "cp reflink failed. Doing a full copy."
+msgstr "Falló la copia con reflink. Se hace una copia completa."
+
+#: bin/gentoo/boot_update.sh:27
+#, sh-format
+msgid "New active kernel: $kfile"
+msgstr "Nuevo kernel activo: $kfile"
+
+#: bin/gentoo/config.save.sh:19
+msgid "already saved, skipping."
+msgstr "ya guardado, se omite."
+
+#: bin/gentoo/config.save.sh:22
+msgid "changed, moving old copy to history."
+msgstr "cambiado, la copia anterior pasa al histórico."
+
+#: bin/gentoo/config.save.sh:25
+#, sh-format
+msgid "saved in '${DIR_CFG}'."
+msgstr "guardado en '${DIR_CFG}'."
+
+#: bin/gentoo/gen-initrd.sh:16
+#, sh-format
+msgid "Generating initrd for version: $version"
+msgstr "Generando initrd para la versión: $version"
+
+#: bin/gentoo/kernel_make.sh:23
+#, sh-format
+msgid "Using ${CORES_USED} of ${CORES_TOTAL} available cores."
+msgstr "Usando ${CORES_USED} de ${CORES_TOTAL} núcleos disponibles."
+
+#: bin/gentoo/kernel_make.sh:34
+#, sh-format
+msgid "Finished with exit code: ${EXIT_CODE}"
+msgstr "Terminado con código de salida: ${EXIT_CODE}"

@@ -2,6 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # List kernels in BOOT_DIR and point gnu_linux.{kernel,initrd} at the newest one.
 
+# Messages: gettext (domain sysadmin-tools), English if missing
+export TEXTDOMAIN=sysadmin-tools TEXTDOMAINDIR="${TEXTDOMAINDIR:-/usr/share/locale}"
+. gettext.sh 2>/dev/null || { gettext() { printf '%s' "$1"; }; eval_gettext() { eval "printf '%s' \"$1\""; }; }
 [ -r /etc/sysadmin-tools.conf ] && . /etc/sysadmin-tools.conf
 cd "${BOOT_DIR:-/boot}" || exit 1
 
@@ -21,7 +24,7 @@ done
 kfile="$( kernel_boot_list | tail -n1 )"
 
 echo
-echo "New active kernel: $kfile"
+eval_gettext "New active kernel: \$kfile"; echo
 for kext in kernel initrd;
 do
   ln -sf "${kfile}.${kext}" "gnu_linux.${kext}"

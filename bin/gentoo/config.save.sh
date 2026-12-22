@@ -2,6 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Save every /usr/src/linux-*/.config into KERNEL_CONFIG_DIR, archiving changed ones.
 
+# Messages: gettext (domain sysadmin-tools), English if missing
+export TEXTDOMAIN=sysadmin-tools TEXTDOMAINDIR="${TEXTDOMAINDIR:-/usr/share/locale}"
+. gettext.sh 2>/dev/null || { gettext() { printf '%s' "$1"; }; eval_gettext() { eval "printf '%s' \"$1\""; }; }
 [ -r /etc/sysadmin-tools.conf ] && . /etc/sysadmin-tools.conf
 KERNEL_SRC_DIR="$(dirname "${KERNEL_DIR:-/usr/src/linux}")"
 DIR_CFG="${KERNEL_CONFIG_DIR:-/usr/src/config}"
@@ -13,12 +16,12 @@ ls -v linux-*/.config | while read -r ocf; do
   dcf="${DIR_CFG}/$(echo "${ocf}" | tr -d '/')"
   [ -f "${dcf}" ] && {
     diff "${ocf}" "${dcf}" &>/dev/null && {
-      echo -e "${ocf}\talready saved, skipping."
+      printf '%s\t%s\n' "${ocf}" "$(gettext "already saved, skipping.")"
       continue
     }
-    echo -e "${ocf}\tchanged, moving old copy to history."
+    printf '%s\t%s\n' "${ocf}" "$(gettext "changed, moving old copy to history.")"
     mv "${dcf}" "${dcf%%.config}.$(date '+%Y%m%d_%H%M%S').config"
   }
-  echo -e "${ocf}\tsaved in '${DIR_CFG}'."
+  printf '%s\t%s\n' "${ocf}" "$(eval_gettext "saved in '\${DIR_CFG}'.")"
   cp "${ocf}" "${dcf}"
 done

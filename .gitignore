@@ -1,3 +1,4 @@
 # Spanish docs are kept locally only
 docs/*.es.md
 README.es.md
+po/*.mo

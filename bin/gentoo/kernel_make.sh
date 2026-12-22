@@ -6,6 +6,9 @@
 set +m
 shopt -s lastpipe
 
+# Messages: gettext (domain sysadmin-tools), English if missing
+export TEXTDOMAIN=sysadmin-tools TEXTDOMAINDIR="${TEXTDOMAINDIR:-/usr/share/locale}"
+. gettext.sh 2>/dev/null || { gettext() { printf '%s' "$1"; }; eval_gettext() { eval "printf '%s' \"$1\""; }; }
 [ -r /etc/sysadmin-tools.conf ] && . /etc/sysadmin-tools.conf
 KERNEL_DIR="${KERNEL_DIR:-/usr/src/linux}"
 LOG_DIR="${KERNEL_LOG_DIR:-/usr/src}"
@@ -17,7 +20,7 @@ CORES_TOTAL=$(nproc)
 CORES_USED=$(( CORES_TOTAL / 2 ))
 [[ $CORES_USED -lt 1 ]] && CORES_USED=1
 
-echo "[-] Using ${CORES_USED} of ${CORES_TOTAL} available cores."
+echo "[-] $(eval_gettext "Using \${CORES_USED} of \${CORES_TOTAL} available cores.")"
 
 time (
   cd "${KERNEL_DIR}" || exit 1
@@ -28,5 +31,5 @@ time (
 ) > >(tee "${FL_LOG}.std.log") 2> >(tee "${FL_LOG}.err.log" >&2)
 
 EXIT_CODE=$?
-echo "[-] Finished with exit code: ${EXIT_CODE}"
+echo "[-] $(eval_gettext "Finished with exit code: \${EXIT_CODE}")"
 exit ${EXIT_CODE}

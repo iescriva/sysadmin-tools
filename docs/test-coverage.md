@@ -17,6 +17,7 @@ Tests run against a fake tree (`KERNEL_DIR`, `BOOT_DIR`, etc. set via environmen
 | 2026-10-12 | `kernel_make.sh` | Exit codes and final message | success; fail at `bzImage`/`modules`/`modules_install` | 0/2/3/4, message always printed (fixed: was skipped on failure) |
 | 2026-10-12 | `kernel_make.sh` | Log location | `KERNEL_LOG_DIR=<tmp>` | OK, `.std.log` + `.err.log` |
 | 2026-10-12 | `gen-initrd.sh` | Dry run on real `/lib/modules` | `6.18.38-gentoo`, `6.18.38-gentoo-dist-bin`, … | Prints commands; `-dist-bin` and plain kernels map to the same name (known limitation) |
+| 2026-12-23 | Translations | `make install` into a sandbox, scripts run on a fake tree | `PREFIX=/usr` and default `/usr/local` (TEXTDOMAINDIR rewritten); `LANG=es_ES.UTF-8` and `LANG=C`; `boot_update.sh`, `config.save.sh`, `boot_new.sh` (bad `KERNEL_DIR`), `kernel_make.sh` (fake `make`); no `gettext.sh` in PATH | Spanish / English as expected; fallback prints English; `boot_new.sh` still exits 1 |
 
 ## Not tested yet
 

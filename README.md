@@ -25,8 +25,12 @@ emerge app-admin/sysadmin-tools
 ```sh
 git clone https://github.com/iescriva/sysadmin-tools.git
 cd sysadmin-tools
-sudo make install            # PREFIX=/usr/local by default, GENTOO=0|1 to force
+sudo make install            # PREFIX=/usr/local by default, GENTOO=0|1 to force; needs gettext
 ```
+
+## Translations
+
+Messages use GNU gettext (domain `sysadmin-tools`); English when no translation matches. Available: Spanish (`po/es.po`). After changing a message: `make po`, translate the empty entries, `make`. `LINGUAS="es"` limits what `make install` installs.
 
 ## Configuration
 
