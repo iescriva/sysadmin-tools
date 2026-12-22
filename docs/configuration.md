@@ -9,6 +9,7 @@ Put your settings in `conf.d` (for example `/etc/sysadmin-tools.conf.d/local.con
 | `KERNEL_DIR` | `/usr/src/linux` | `kernel_make.sh`, `boot_new.sh`, `config.save.sh` (its parent dir) |
 | `KERNEL_CONFIG_DIR` | `/usr/src/config` | `config.save.sh` |
 | `KERNEL_LOG_DIR` | `/usr/src` | `kernel_make.sh` |
+| `KERNEL_MODULE_REBUILD` | `1` | `kernel_make.sh`: runs `emerge -1v @module-rebuild` after `modules_install`; `0` skips it |
 | `BOOT_DIR` | `/boot` | `boot_new.sh`, `boot_update.sh` |
 | `DRACUT_TMPDIR` | `/var/tmp` | `boot_new.sh`, `gen-initrd.sh` |
 

@@ -4,7 +4,7 @@ Small shell utilities I use to administer my machines, mostly Gentoo.
 
 | Script | Scope | What it does |
 |---|---|---|
-| `kernel_make.sh` | Gentoo | Builds `bzImage` + modules in `/usr/src/linux` with half the cores, then runs `boot_new.sh`. Logs to `<KERNEL_LOG_DIR>/kernel_make.sh.{std,err}.log`. |
+| `kernel_make.sh` | Gentoo | Builds `bzImage` + modules in `/usr/src/linux` with half the cores, runs `emerge @module-rebuild`, then `boot_new.sh`. Logs to `<KERNEL_LOG_DIR>/kernel_make.sh.{std,err}.log`. |
 | `boot_new.sh` | Gentoo | Copies the new kernel to `/boot/gentoo-<ver>.kernel` (reflink when possible) and builds `gentoo-<ver>.initrd` with dracut. Previous files are kept with a timestamp suffix. |
 | `boot_update.sh` | Gentoo | Lists `/boot/gentoo-*.kernel` and points `gnu_linux.{kernel,initrd}` at the newest one. |
 | `config.save.sh` | Gentoo | Saves every `/usr/src/linux-*/.config` into `/usr/src/config/`, archiving changed copies with a timestamp. |

@@ -1,6 +1,6 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Build and install the kernel in KERNEL_DIR with half the cores, then run boot_new.sh.
+# Build and install the kernel in KERNEL_DIR with half the cores, rebuild external modules, then run boot_new.sh.
 
 # Make the exit code of the blocks the real one
 set +m
@@ -13,6 +13,7 @@ export TEXTDOMAIN=sysadmin-tools TEXTDOMAINDIR="${TEXTDOMAINDIR:-/usr/share/loca
 for f in /etc/sysadmin-tools.conf /etc/sysadmin-tools.conf.d/*.conf; do [ -r "$f" ] && . "$f"; done
 KERNEL_DIR="${KERNEL_DIR:-/usr/src/linux}"
 LOG_DIR="${KERNEL_LOG_DIR:-/usr/src}"
+MODULE_REBUILD="${KERNEL_MODULE_REBUILD:-1}"
 
 SH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FL_LOG="${LOG_DIR}/$(basename "${0}")"
@@ -28,6 +29,7 @@ time (
   time make -j"${CORES_USED}" bzImage || exit 2
   time make -j"${CORES_USED}" modules || exit 3
   time make -j"${CORES_USED}" modules_install || exit 4
+  if [ "${MODULE_REBUILD}" = 1 ]; then time emerge -1v --nospinner @module-rebuild || exit 5; fi
   time "${SH_DIR}/boot_new.sh"
 ) > >(tee "${FL_LOG}.std.log") 2> >(tee "${FL_LOG}.err.log" >&2)
 
