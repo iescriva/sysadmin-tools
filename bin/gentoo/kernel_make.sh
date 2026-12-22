@@ -1,0 +1,32 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Build and install the kernel in KERNEL_DIR with half the cores, then run boot_new.sh.
+
+# Make the exit code of the blocks the real one
+set +m
+shopt -s lastpipe
+
+[ -r /etc/sysadmin-tools.conf ] && . /etc/sysadmin-tools.conf
+KERNEL_DIR="${KERNEL_DIR:-/usr/src/linux}"
+LOG_DIR="${KERNEL_LOG_DIR:-/usr/src}"
+
+SH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+FL_LOG="${LOG_DIR}/$(basename "${0}")"
+
+CORES_TOTAL=$(nproc)
+CORES_USED=$(( CORES_TOTAL / 2 ))
+[[ $CORES_USED -lt 1 ]] && CORES_USED=1
+
+echo "[-] Using ${CORES_USED} of ${CORES_TOTAL} available cores."
+
+time (
+  cd "${KERNEL_DIR}" || exit 1
+  time make -j"${CORES_USED}" bzImage || exit 2
+  time make -j"${CORES_USED}" modules || exit 3
+  time make -j"${CORES_USED}" modules_install || exit 4
+  time "${SH_DIR}/boot_new.sh"
+) > >(tee "${FL_LOG}.std.log") 2> >(tee "${FL_LOG}.err.log" >&2)
+
+EXIT_CODE=$?
+echo "[-] Finished with exit code: ${EXIT_CODE}"
+exit ${EXIT_CODE}
