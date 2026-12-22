@@ -18,6 +18,8 @@ Tests run against a fake tree (`KERNEL_DIR`, `BOOT_DIR`, etc. set via environmen
 | 2026-10-12 | `kernel_make.sh` | Log location | `KERNEL_LOG_DIR=<tmp>` | OK, `.std.log` + `.err.log` |
 | 2026-10-12 | `gen-initrd.sh` | Dry run on real `/lib/modules` | `6.18.38-gentoo`, `6.18.38-gentoo-dist-bin`, … | Prints commands; `-dist-bin` and plain kernels map to the same name (known limitation) |
 | 2026-12-23 | Translations | `make install` into a sandbox, scripts run on a fake tree | `PREFIX=/usr` and default `/usr/local` (TEXTDOMAINDIR rewritten); `LANG=es_ES.UTF-8` and `LANG=C`; `boot_update.sh`, `config.save.sh`, `boot_new.sh` (bad `KERNEL_DIR`), `kernel_make.sh` (fake `make`); no `gettext.sh` in PATH | Spanish / English as expected; fallback prints English; `boot_new.sh` still exits 1 |
+| 2026-12-23 | `conf.d` | main file + `10-a.conf` + `20-b.conf`, each setting `BOOT_DIR` | `20-b.conf` wins; without `conf.d` files the main file applies |
+| 2026-12-23 | `boot_update.sh` | No kernels in `BOOT_DIR` | empty dir, `LANG=es_ES.UTF-8` and `C` | error message, exit 1, no links created (was: links to `gentoo-*`) |
 
 ## Not tested yet
 

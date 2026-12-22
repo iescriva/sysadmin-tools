@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sysadmin-tools\n"
 "Report-Msgid-Bugs-To: https://github.com/iescriva/sysadmin-tools/issues\n"
-"POT-Creation-Date: 2026-12-23 00:21+0100\n"
+"POT-Creation-Date: 2026-12-23 00:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,44 +17,48 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: bin/gentoo/boot_new.sh:15
+#: bin/gentoo/boot_new.sh:16
 #, sh-format
 msgid "Cannot read kernel version from '${krndir}'."
 msgstr ""
 
-#: bin/gentoo/boot_new.sh:27
+#: bin/gentoo/boot_new.sh:28
 msgid "cp reflink failed. Doing a full copy."
 msgstr ""
 
-#: bin/gentoo/boot_update.sh:27
+#: bin/gentoo/boot_update.sh:28
+msgid "No gentoo-*.kernel found."
+msgstr ""
+
+#: bin/gentoo/boot_update.sh:31
 #, sh-format
 msgid "New active kernel: $kfile"
 msgstr ""
 
-#: bin/gentoo/config.save.sh:19
+#: bin/gentoo/config.save.sh:20
 msgid "already saved, skipping."
 msgstr ""
 
-#: bin/gentoo/config.save.sh:22
+#: bin/gentoo/config.save.sh:23
 msgid "changed, moving old copy to history."
 msgstr ""
 
-#: bin/gentoo/config.save.sh:25
+#: bin/gentoo/config.save.sh:26
 #, sh-format
 msgid "saved in '${DIR_CFG}'."
 msgstr ""
 
-#: bin/gentoo/gen-initrd.sh:16
+#: bin/gentoo/gen-initrd.sh:17
 #, sh-format
 msgid "Generating initrd for version: $version"
 msgstr ""
 
-#: bin/gentoo/kernel_make.sh:23
+#: bin/gentoo/kernel_make.sh:24
 #, sh-format
 msgid "Using ${CORES_USED} of ${CORES_TOTAL} available cores."
 msgstr ""
 
-#: bin/gentoo/kernel_make.sh:34
+#: bin/gentoo/kernel_make.sh:35
 #, sh-format
 msgid "Finished with exit code: ${EXIT_CODE}"
 msgstr ""

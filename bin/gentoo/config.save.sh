@@ -5,7 +5,8 @@
 # Messages: gettext (domain sysadmin-tools), English if missing
 export TEXTDOMAIN=sysadmin-tools TEXTDOMAINDIR="${TEXTDOMAINDIR:-/usr/share/locale}"
 . gettext.sh 2>/dev/null || { gettext() { printf '%s' "$1"; }; eval_gettext() { eval "printf '%s' \"$1\""; }; }
-[ -r /etc/sysadmin-tools.conf ] && . /etc/sysadmin-tools.conf
+# Settings: the main file, then conf.d/*.conf in order (later wins)
+for f in /etc/sysadmin-tools.conf /etc/sysadmin-tools.conf.d/*.conf; do [ -r "$f" ] && . "$f"; done
 KERNEL_SRC_DIR="$(dirname "${KERNEL_DIR:-/usr/src/linux}")"
 DIR_CFG="${KERNEL_CONFIG_DIR:-/usr/src/config}"
 

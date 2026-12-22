@@ -1,6 +1,8 @@
 # Configuration
 
-All scripts source `/etc/sysadmin-tools.conf` if it exists. Every variable is optional.
+All scripts source `/etc/sysadmin-tools.conf`, then every `/etc/sysadmin-tools.conf.d/*.conf` in alphabetical order; a later file overrides an earlier one. Missing files are skipped and every variable is optional.
+
+Put your settings in `conf.d` (for example `/etc/sysadmin-tools.conf.d/local.conf`) and leave the main file as shipped: updates then never ask you to merge anything.
 
 | Variable | Default | Used by |
 |---|---|---|
@@ -10,7 +12,7 @@ All scripts source `/etc/sysadmin-tools.conf` if it exists. Every variable is op
 | `BOOT_DIR` | `/boot` | `boot_new.sh`, `boot_update.sh` |
 | `DRACUT_TMPDIR` | `/var/tmp` | `boot_new.sh`, `gen-initrd.sh` |
 
-`make install` never overwrites an existing config file. On Gentoo, the ebuild installs it under `CONFIG_PROTECT`, so changes go through `dispatch-conf`.
+`make install` never overwrites an existing main file and never touches `conf.d`. On Gentoo the main file is under `CONFIG_PROTECT`: if you edited it, a new version goes through `dispatch-conf`.
 
 ## Kernel naming
 

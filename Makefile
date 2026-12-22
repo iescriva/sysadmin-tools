@@ -42,7 +42,7 @@ install: all
 	@for m in $(MO); do \
 		l=$$(basename $$m .mo); install -D -m 0644 $$m $(DESTDIR)$(LOCALEDIR)/$$l/LC_MESSAGES/sysadmin-tools.mo || exit 1; \
 	done
-	install -d $(DESTDIR)$(SYSCONFDIR)
+	install -d $(DESTDIR)$(SYSCONFDIR)/sysadmin-tools.conf.d
 	@if [ ! -e $(DESTDIR)$(SYSCONFDIR)/sysadmin-tools.conf ]; then \
 		install -m 0644 etc/sysadmin-tools.conf $(DESTDIR)$(SYSCONFDIR)/sysadmin-tools.conf; \
 	else \

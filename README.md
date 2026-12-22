@@ -34,7 +34,7 @@ Messages use GNU gettext (domain `sysadmin-tools`); English when no translation 
 
 ## Configuration
 
-Paths can be overridden in `/etc/sysadmin-tools.conf` (installed with all values commented out). See [docs/configuration.md](docs/configuration.md).
+Paths can be overridden in `/etc/sysadmin-tools.conf.d/*.conf`, so updates never touch your settings; `/etc/sysadmin-tools.conf` lists every variable with its default. See [docs/configuration.md](docs/configuration.md).
 
 ## License
 
